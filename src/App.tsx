@@ -10,6 +10,7 @@ import { ShirtForm } from './pages/ShirtForm';
 import { ShirtDetails } from './pages/ShirtDetails';
 import { Wishlist } from './pages/Wishlist';
 import { WishlistForm } from './pages/WishlistForm';
+import { Calendar } from './pages/Calendar';
 import { ThemeProvider } from './components/ThemeProvider';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -52,6 +53,7 @@ export default function App() {
                 <Route path="wishlist" element={<Wishlist />} />
                 <Route path="wishlist/new" element={<WishlistForm />} />
                 <Route path="wishlist/:id/edit" element={<WishlistForm />} />
+                <Route path="calendar" element={<Calendar />} />
               </Route>
             </Routes>
           </BrowserRouter>

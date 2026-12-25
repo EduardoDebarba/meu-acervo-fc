@@ -1,7 +1,7 @@
 import React from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { LayoutDashboard, Shirt, Heart, LogOut, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Shirt, Heart, CalendarDays, LogOut, Menu, X } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -14,6 +14,7 @@ export function Layout() {
     { name: 'Dashboard', href: '/', icon: LayoutDashboard },
     { name: 'Minha Coleção', href: '/collection', icon: Shirt },
     { name: 'Wishlist', href: '/wishlist', icon: Heart },
+    { name: 'Calendário', href: '/calendar', icon: CalendarDays },
   ];
 
   return (
@@ -22,13 +23,13 @@ export function Layout() {
       <header className="sticky top-0 z-40 w-full border-b border-border bg-card">
         <div className="flex h-16 items-center justify-between w-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           {/* Left side: Logo and Title */}
-          <div className="flex items-center gap-3 w-1/4">
-            <img src="/logo.png" alt="Logo" className="h-10 w-10 rounded-full" />
-            <span className="text-xl font-bold tracking-tight text-foreground hidden sm:block">Meu Acervo FC</span>
+          <div className="flex items-center gap-3 shrink-0 md:w-1/4">
+            <img src="/logo.png" alt="Logo" className="h-10 w-10 rounded-full shrink-0" />
+            <span className="text-xl font-bold tracking-tight text-foreground hidden sm:block whitespace-nowrap">Meu Acervo FC</span>
           </div>
 
           {/* Center: Navigation (Desktop) */}
-          <nav className="hidden md:flex flex-1 items-center justify-center gap-2">
+          <nav className="hidden md:flex flex-1 items-center justify-center gap-1 lg:gap-2">
             {navigation.map((item) => {
               const Icon = item.icon;
               const isActive = location.pathname === item.href;
@@ -37,7 +38,7 @@ export function Layout() {
                   key={item.name}
                   to={item.href}
                   className={cn(
-                    "flex items-center space-x-2 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                    "flex items-center space-x-2 rounded-md px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0",
                     isActive 
                       ? "bg-accent text-accent-foreground" 
                       : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
@@ -51,7 +52,7 @@ export function Layout() {
           </nav>
 
           {/* Right side: Actions */}
-          <div className="flex items-center justify-end gap-3 w-1/4">
+          <div className="flex items-center justify-end gap-3 shrink-0 md:w-1/4">
             <ThemeToggle />
             
             <div className="hidden md:flex items-center gap-3 border-l border-border pl-4 ml-2">
